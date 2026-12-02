@@ -18,22 +18,42 @@ import { profile } from '../content/profile';
 
     <main id="main-content" class="site-width cv-page">
       <header class="cv-heading">
-        <p class="eyebrow"><span>Academic record</span><span aria-hidden="true">/</span><span>CV</span></p>
-        <h1 class="cv-title">Curriculum vitae</h1>
-        <p class="cv-lede">Philip Voultsos <span aria-hidden="true">·</span> {profile.school}, {profile.location}</p>
+        <div class="cv-heading__copy">
+          <p class="m3-overline">
+            <span>Academic record</span>
+            <span class="m3-overline__dot" aria-hidden="true"></span>
+            <span>CV</span>
+          </p>
+          <h1 class="cv-title">Curriculum vitae</h1>
+          <p class="cv-lede">{profile.name} <span aria-hidden="true">·</span> {profile.school}, {profile.location}</p>
+        </div>
+
+        <div class="cv-header-actions">
+          <a class="m3-btn m3-btn--outlined m3-btn--icon-end" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+            <span>Open PDF</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
+          </a>
+          <a class="m3-btn m3-btn--filled m3-btn--icon-start" href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m-3.75-3.75L10 12.5l3.75-3.75M4 16.25h12" /></svg>
+            <span>Download CV</span>
+          </a>
+        </div>
       </header>
 
       <section class="cv-viewer" aria-label="Academic CV document">
         <div class="cv-paper">
           <iframe src="/cv.pdf#view=FitH" title={`Academic CV for ${profile.name}`} loading="eager">
-            <p class="cv-fallback">Your browser cannot display the embedded document. <a href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">Download the CV</a>.</p>
+            <p class="cv-fallback">
+              Your browser cannot display the embedded document.
+              <a href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">Download the CV</a>.
+            </p>
           </iframe>
         </div>
       </section>
 
-      <div class="cv-floating-actions">
-        <a class="cv-download" href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75v10.5m-4-4 4 4 4-4M3.5 16.25v1h13v-1" /></svg>
+      <div class="cv-fab-dock">
+        <a class="m3-fab-extended" href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m-3.75-3.75L10 12.5l3.75-3.75M4 16.25h12" /></svg>
           <span>Download CV</span>
         </a>
       </div>

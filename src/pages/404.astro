@@ -14,19 +14,21 @@ import Footer from '../components/Footer.astro';
   </head>
   <body>
     <Header />
-    <main id="main-content" class="error-wrapper">
-      <div class="error-content">
-        <span class="error-numeral" aria-hidden="true">404</span>
+
+    <main id="main-content" class="site-width error-wrapper">
+      <div class="error-card">
+        <span class="error-badge">404</span>
         <h1 class="error-title">A wrong turn.</h1>
-        <p class="error-message">This page doesn’t seem to exist. Head back to the overview to find what you’re looking for.</p>
-        <div class="action-container">
-          <a href="/" class="action-link action-link--primary">
-            Return to overview
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-12m5 5-5-5 5-5" /></svg>
-          </a>
-        </div>
+        <p class="error-message">
+          This page doesn’t seem to exist. Head back to the overview to find what you’re looking for.
+        </p>
+        <a href="/" class="m3-btn m3-btn--filled m3-btn--icon-start">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10h-11m4.5 4.5L4.5 10 9 5.5" /></svg>
+          <span>Return to overview</span>
+        </a>
       </div>
     </main>
+
     <Footer />
   </body>
 </html>

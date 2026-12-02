@@ -4,18 +4,33 @@ import { profile } from '../content/profile';
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer site-width">
-  <div class="footer-main">
-    <a class="footer-name" href="/">{profile.name}</a>
-    <p>{profile.location} <span aria-hidden="true">·</span> {profile.role}, {profile.school}</p>
-    <nav class="footer-links" aria-label="Contact and profile links">
-      <a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a>
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="/cv">CV <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div>
-  <div class="footer-meta">
-    <span>© {year} {profile.name}</span>
-    <span>Academic profile</span>
+<footer class="site-footer">
+  <div class="site-footer__inner site-width">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <a class="footer-name" href="/">{profile.name}</a>
+        <p class="footer-role">{profile.location} <span aria-hidden="true">·</span> {profile.role}, {profile.school}</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Contact and profile links">
+        <a class="footer-link" href={`mailto:${profile.email}`}>
+          <span>Email</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
+        </a>
+        <a class="footer-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
+        </a>
+        <a class="footer-link" href="/cv">
+          <span>Academic CV</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" /></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="footer-meta">
+      <span>© {year} {profile.name}</span>
+      <span>Academic profile</span>
+    </div>
   </div>
 </footer>

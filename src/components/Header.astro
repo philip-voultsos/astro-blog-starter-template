@@ -8,18 +8,23 @@ const isCv = pathname === '/cv' || pathname.startsWith('/cv/');
 ---
 
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header site-width">
-  <a href="/" class="brand" aria-label={`${profile.name} — home`}>
-    <span class="brand-name">{profile.name}</span>
-    <span class="brand-field">Politics <i aria-hidden="true">/</i> Economics <i aria-hidden="true">/</i> History</span>
-  </a>
+<header class="top-app-bar">
+  <div class="top-app-bar__inner site-width">
+    <a href="/" class="brand" aria-label={`${profile.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">PV</span>
+      <span class="brand-text">
+        <span class="brand-name">{profile.name}</span>
+        <span class="brand-field">Politics <i aria-hidden="true">·</i> Economics <i aria-hidden="true">·</i> History</span>
+      </span>
+    </a>
 
-  <nav class="primary-nav" aria-label="Primary navigation">
-    <div class="nav-liquid-pill" aria-hidden="true"></div>
-    <a href="/" class={isHome ? 'nav-link is-active' : 'nav-link'} aria-current={isHome ? 'page' : undefined}>Overview</a>
-    <a href="/about" class={isAbout ? 'nav-link is-active' : 'nav-link'} aria-current={isAbout ? 'page' : undefined}>Background</a>
-    <a href="/cv" class={isCv ? 'nav-link nav-cv is-active' : 'nav-link nav-cv'} aria-current={isCv ? 'page' : undefined}>CV</a>
-  </nav>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <div class="nav-liquid-pill" aria-hidden="true"></div>
+      <a href="/" class={isHome ? 'nav-link is-active' : 'nav-link'} aria-current={isHome ? 'page' : undefined}>Overview</a>
+      <a href="/about" class={isAbout ? 'nav-link is-active' : 'nav-link'} aria-current={isAbout ? 'page' : undefined}>Background</a>
+      <a href="/cv" class={isCv ? 'nav-link is-active' : 'nav-link'} aria-current={isCv ? 'page' : undefined}>CV</a>
+    </nav>
+  </div>
 </header>
 
 <script>
