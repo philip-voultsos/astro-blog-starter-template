@@ -9,8 +9,8 @@ import { profile } from '../content/profile';
 <html lang="en">
   <head>
     <BaseHead
-      title={`Academic CV | ${profile.name}`}
-      description={`View or download the academic CV of ${profile.name}.`}
+      title={`CV | ${profile.name}`}
+      description={`View or download the CV of ${profile.name}.`}
     />
   </head>
   <body>
@@ -19,11 +19,6 @@ import { profile } from '../content/profile';
     <main id="main-content" class="site-width cv-page">
       <header class="cv-heading">
         <div class="cv-heading__copy">
-          <p class="m3-overline">
-            <span>Academic record</span>
-            <span class="m3-overline__dot" aria-hidden="true"></span>
-            <span>CV</span>
-          </p>
           <h1 class="cv-title">Curriculum vitae</h1>
           <p class="cv-lede">{profile.name} <span aria-hidden="true">·</span> {profile.school}, {profile.location}</p>
         </div>
@@ -33,26 +28,26 @@ import { profile } from '../content/profile';
             <span>Open PDF</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
           </a>
-          <a class="m3-btn m3-btn--filled m3-btn--icon-start" href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">
+          <a class="m3-btn m3-btn--filled m3-btn--icon-start" href="/cv.pdf" download="Philip-Voultsos-CV.pdf">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m-3.75-3.75L10 12.5l3.75-3.75M4 16.25h12" /></svg>
             <span>Download CV</span>
           </a>
         </div>
       </header>
 
-      <section class="cv-viewer" aria-label="Academic CV document">
+      <section class="cv-viewer" aria-label="CV document">
         <div class="cv-paper">
-          <iframe src="/cv.pdf#view=FitH" title={`Academic CV for ${profile.name}`} loading="eager">
+          <iframe src="/cv.pdf#view=FitH" title={`CV for ${profile.name}`} loading="eager">
             <p class="cv-fallback">
-              Your browser cannot display the embedded document.
-              <a href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">Download the CV</a>.
+              Your browser cannot display the embedded PDF.
+              <a href="/cv.pdf" download="Philip-Voultsos-CV.pdf">Download the CV</a>.
             </p>
           </iframe>
         </div>
       </section>
 
       <div class="cv-fab-dock">
-        <a class="m3-fab-extended" href="/cv.pdf" download="Philip-Voultsos-Academic-CV.pdf">
+        <a class="m3-fab-extended" href="/cv.pdf" download="Philip-Voultsos-CV.pdf">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m-3.75-3.75L10 12.5l3.75-3.75M4 16.25h12" /></svg>
           <span>Download CV</span>
         </a>

@@ -2,15 +2,15 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { profile, backgroundCopy, appointments, studies } from '../content/profile';
+import { profile, subjects, awards } from '../content/profile';
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <BaseHead
-      title={`Background | ${profile.name}`}
-      description={backgroundCopy.metaDescription}
+      title={`About | ${profile.name}`}
+      description={`About ${profile.name}, a Sixth Form student at ${profile.school} in ${profile.location}.`}
     />
   </head>
   <body>
@@ -18,69 +18,75 @@ import { profile, backgroundCopy, appointments, studies } from '../content/profi
 
     <main id="main-content" class="site-width about-page">
       <header class="page-intro">
-        <p class="m3-overline">
-          <span>Background</span>
-          <span class="m3-overline__dot" aria-hidden="true"></span>
-          <span>01</span>
-        </p>
-        <h1 class="display-title">
-          {backgroundCopy.titleLead} <em class="editorial-accent">{backgroundCopy.titleEmphasis}</em>
-        </h1>
-        <p class="page-lede">{backgroundCopy.lede}</p>
+        <h1 class="display-title">About me</h1>
+        <p class="page-lede">{profile.aboutLede}</p>
       </header>
 
       <div class="about-layout">
         <article class="about-copy">
-          {profile.background.map((section) => (
+          {profile.aboutSections.map((section) => (
             <section class="prose-section reveal">
-              <p class="m3-overline">
-                <span>{section.index}</span>
-                <span class="m3-overline__dot" aria-hidden="true"></span>
-                <span>{section.label}</span>
-              </p>
               <h2>{section.title}</h2>
               {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
             </section>
           ))}
         </article>
 
-        <aside class="m3-card m3-card--filled profile-aside" aria-label="Academic record">
+        <aside class="m3-card m3-card--filled profile-aside" aria-label="At a glance">
+          <div class="aside-profile">
+            <img
+              class="aside-avatar"
+              src={profile.headshot}
+              alt={profile.name}
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p class="aside-profile__name">{profile.name}</p>
+              <p class="aside-profile__meta">{profile.school} · {profile.graduation}</p>
+            </div>
+          </div>
+
           <section class="aside-section">
-            <h2>Current subjects</h2>
+            <h2>Based in</h2>
+            <p class="aside-text">{profile.location}</p>
+          </section>
+
+          <section class="aside-section">
+            <h2>Current A-Levels</h2>
             <ul class="m3-chip-set">
-              {studies.map((subject) => <li class="m3-chip">{subject}</li>)}
+              {subjects.map((subject) => <li class="m3-chip">{subject}</li>)}
             </ul>
           </section>
 
           <section class="aside-section">
-            <h2>Selected responsibilities</h2>
-            {appointments.map((item) => (
-              <div class="aside-entry">
-                <p>{item.title}</p>
-                <span>{item.organisation}</span>
-              </div>
-            ))}
+            <h2>Languages</h2>
+            <p class="aside-text">{profile.languages}</p>
           </section>
 
           <section class="aside-section">
-            <h2>Research question</h2>
-            <p class="aside-research-box">{profile.research.question}</p>
+            <h2>Awards & certificates</h2>
+            <ul class="aside-bullet-list">
+              {awards.map((award) => <li>{award}</li>)}
+            </ul>
           </section>
         </aside>
       </div>
 
-      <section class="callout-banner reveal" aria-label="Academic CV and contact">
+      <section class="callout-banner reveal" aria-label="CV and contact">
         <div class="callout-copy">
-          <p class="m3-overline">Academic record</p>
-          <p>{backgroundCopy.cvNote}</p>
+          <h2>Full background</h2>
+          <p>For a complete record of my school roles, conferences, and qualifications, see my CV or get in touch directly.</p>
         </div>
         <div class="callout-actions">
           <a class="m3-btn m3-btn--filled m3-btn--icon-end" href="/cv">
-            <span>Academic CV</span>
+            <span>View CV</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
           </a>
           <a class="m3-btn m3-btn--surface-outlined m3-btn--icon-end" href={`mailto:${profile.email}`}>
-            <span>Email Philip</span>
+            <span>Email me</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
           </a>
         </div>

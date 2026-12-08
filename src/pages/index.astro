@@ -2,7 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { profile, homeCopy, academicFocus, appointments, studies } from '../content/profile';
+import { profile, highlights, roles } from '../content/profile';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
@@ -20,69 +20,68 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           <div class="hero-copy">
             <div>
               <span class="m3-chip m3-chip--tonal">
-                {profile.school} <span aria-hidden="true">·</span> {profile.location.split(',')[0]}
+                {profile.role} <span aria-hidden="true">·</span> {profile.school}, Athens
               </span>
             </div>
 
             <h1 id="home-title" class="display-title">{profile.name}</h1>
 
-            <ul class="m3-chip-set" aria-label="Academic disciplines">
-              <li class="m3-chip">Politics</li>
-              <li class="m3-chip">Economics</li>
-              <li class="m3-chip">History</li>
-            </ul>
-
-            <p class="opening-summary">{homeCopy.introduction}</p>
+            <p class="opening-summary">{profile.intro}</p>
 
             <div class="action-row">
               <a class="m3-btn m3-btn--filled m3-btn--icon-end" href="/cv">
-                <span>Academic CV</span>
+                <span>View CV</span>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
               </a>
               <a class="m3-btn m3-btn--outlined m3-btn--icon-end" href="/about">
-                <span>Academic background</span>
+                <span>About me</span>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" /></svg>
               </a>
             </div>
           </div>
 
-          <aside class="hero-meta-card" aria-label="Profile overview">
-            <div class="hero-meta-header">
-              <span class="hero-meta-title">Academic profile</span>
-              <span class="hero-meta-year">2026</span>
-            </div>
-            <dl class="hero-meta-list">
-              <div class="hero-meta-item">
-                <dt>Stage</dt>
-                <dd>{profile.role}</dd>
-              </div>
-              <div class="hero-meta-item">
-                <dt>Institution</dt>
-                <dd>{profile.school}, {profile.location}</dd>
-              </div>
-              <div class="hero-meta-item">
-                <dt>Current subjects</dt>
-                <dd>{studies.join(' · ')}</dd>
-              </div>
-            </dl>
-          </aside>
+          <div class="hero-photo-wrap">
+            <img
+              class="hero-photo"
+              src={profile.headshot}
+              alt={profile.name}
+              width="1024"
+              height="1024"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 
-      <section class="section-block reveal" aria-labelledby="focus-title">
+      <section class="section-block reveal" aria-labelledby="highlights-title">
         <div class="section-heading">
-          <p class="m3-overline">
-            <span>01</span>
-            <span class="m3-overline__dot" aria-hidden="true"></span>
-            <span>Academic interests</span>
-          </p>
-          <h2 id="focus-title">{homeCopy.focusTitle}</h2>
+          <h2 id="highlights-title">What I'm involved in</h2>
         </div>
 
         <div class="focus-grid">
-          {academicFocus.map((item, index) => (
+          {highlights.map((item) => (
             <article class="m3-card m3-card--filled focus-card">
-              <span class="focus-badge" aria-hidden="true">0{index + 1}</span>
+              <span class="focus-badge" aria-hidden="true">
+                {item.icon === 'globe' && (
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+                  </svg>
+                )}
+                {item.icon === 'forum' && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                )}
+                {item.icon === 'groups' && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                )}
+              </span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </article>
@@ -90,24 +89,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         </div>
       </section>
 
-      <section class="section-block reveal" aria-labelledby="appointments-title">
+      <section class="section-block reveal" aria-labelledby="roles-title">
         <div class="section-heading section-heading--split">
-          <div>
-            <p class="m3-overline">
-              <span>02</span>
-              <span class="m3-overline__dot" aria-hidden="true"></span>
-              <span>Selected work</span>
-            </p>
-            <h2 id="appointments-title">{homeCopy.workTitle}</h2>
-          </div>
+          <h2 id="roles-title">Roles & activities</h2>
           <a class="m3-btn m3-btn--text m3-btn--icon-end" href="/cv">
-            <span>Full record in my CV</span>
+            <span>Full CV</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
           </a>
         </div>
 
         <div class="appointment-list">
-          {appointments.map((item) => (
+          {roles.map((item) => (
             <article class="m3-card m3-card--outlined appointment-card">
               <p class="appointment-period">{item.period}</p>
               <div class="appointment-role">
@@ -120,50 +112,23 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         </div>
       </section>
 
-      <section class="section-block reveal" aria-labelledby="study-title">
-        <div class="study-grid">
-          <div class="m3-card m3-card--filled study-card">
-            <div class="study-card__top">
-              <p class="m3-overline">
-                <span>03</span>
-                <span class="m3-overline__dot" aria-hidden="true"></span>
-                <span>Current studies</span>
-              </p>
-              <h2 id="study-title">{homeCopy.studiesTitle}</h2>
-              <p class="study-card__summary">{homeCopy.studiesSummary}</p>
-            </div>
-
-            <div class="study-card__subjects">
-              <span class="field-label">A-Level / IAL subjects</span>
-              <ul class="m3-chip-set">
-                {studies.map((subject) => <li class="m3-chip">{subject}</li>)}
-              </ul>
-            </div>
-          </div>
-
-          <div class="m3-card research-card">
-            <div class="research-card__top">
-              <span class="m3-chip m3-chip--primary-tonal">Extended Project Qualification</span>
-              <h3 class="research-question">{profile.research.question}</h3>
-            </div>
-            <p class="research-summary">{profile.research.summary}</p>
-          </div>
-        </div>
-      </section>
-
       <section class="callout-banner reveal" aria-labelledby="contact-title">
         <div class="callout-copy">
-          <p class="m3-overline">Contact</p>
-          <h2 id="contact-title">{homeCopy.contactTitle}</h2>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Feel free to send an email, connect on LinkedIn, or view my full CV.</p>
         </div>
         <div class="callout-actions">
-          <a class="m3-btn m3-btn--filled m3-btn--icon-end" href="/cv">
-            <span>{homeCopy.cvAction}</span>
+          <a class="m3-btn m3-btn--filled m3-btn--icon-end" href={`mailto:${profile.email}`}>
+            <span>Email me</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
           </a>
-          <a class="m3-btn m3-btn--surface-outlined m3-btn--icon-end" href={`mailto:${profile.email}`}>
-            <span>Email Philip</span>
+          <a class="m3-btn m3-btn--surface-outlined m3-btn--icon-end" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" /></svg>
+          </a>
+          <a class="m3-btn m3-btn--surface-outlined m3-btn--icon-end" href="/cv">
+            <span>View CV</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" /></svg>
           </a>
         </div>
       </section>
